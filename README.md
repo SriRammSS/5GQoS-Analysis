@@ -1,6 +1,6 @@
 <div align="center">
 
-# 📡 5G QoS Prediction in Radio Access Networks
+# 5G QoS Prediction in Radio Access Networks
 
 ### Using Machine Learning to Predict Downlink Throughput from Drive-Test Measurements
 
@@ -87,39 +87,39 @@ Using real-world drive-test measurements from the **Berlin V2X vehicular scenari
 
 ```
 Raw Drive-Test CSV
-       │
-       ▼
+ │
+ ▼
 ┌─────────────────────┐
-│  Phase 1            │  Data ingestion, shape & type exploration
-│  Data Collection    │
+│ Phase 1 │ Data ingestion, shape & type exploration
+│ Data Collection │
 └────────┬────────────┘
-         │
-         ▼
+ │
+ ▼
 ┌─────────────────────┐
-│  Phase 2            │  Duplicate removal, KNN + domain-driven imputation,
-│  Cleaning & Prep    │  3GPP-bounded outlier clipping
+│ Phase 2 │ Duplicate removal, KNN + domain-driven imputation,
+│ Cleaning & Prep │ 3GPP-bounded outlier clipping
 └────────┬────────────┘
-         │
-         ▼
+ │
+ ▼
 ┌─────────────────────┐
-│  Phase 3            │  Distributions, correlation heatmaps,
-│  EDA                │  mutual information, Simpson's paradox, seasonality
+│ Phase 3 │ Distributions, correlation heatmaps,
+│ EDA │ mutual information, Simpson's paradox, seasonality
 └────────┬────────────┘
-         │
-         ▼
+ │
+ ▼
 ┌─────────────────────┐
-│  Phase 4            │  PCA (95% variance), LassoCV feature selection,
-│  Feature Eng.       │  signal ratios, temporal cyclical encoding
+│ Phase 4 │ PCA (95% variance), LassoCV feature selection,
+│ Feature Eng. │ signal ratios, temporal cyclical encoding
 └────────┬────────────┘
-         │
-         ▼
+ │
+ ▼
 ┌─────────────────────┐
-│  Phase 5            │  Ridge, SVR, Decision Tree, XGBoost, LightGBM,
-│  Modeling           │  Random Forest, Voting Regressor + GridSearchCV
+│ Phase 5 │ Ridge, SVR, Decision Tree, XGBoost, LightGBM,
+│ Modeling │ Random Forest, Voting Regressor + GridSearchCV
 └────────┬────────────┘
-         │
-         ▼
-  R² = 0.960  ✅
+ │
+ ▼
+ R² = 0.960 
 ```
 
 ---
@@ -142,9 +142,9 @@ Raw Drive-Test CSV
 - **Duplicates:** 0 duplicate rows found
 - **Missing values:** Null patterns across signal and context columns
 - **Imputation strategy (layered):**
-  - Bandwidth → RB count derivation using domain formula
-  - Cell-ID grouped median imputation for radio metrics
-  - KNN Imputer for residual nulls
+ - Bandwidth → RB count derivation using domain formula
+ - Cell-ID grouped median imputation for radio metrics
+ - KNN Imputer for residual nulls
 - **Outlier handling:** Z-score (threshold = 3) + box plots; clipped to 3GPP standard bounds — extreme values retained as they carry real telecom signal
 
 </details>
@@ -196,7 +196,7 @@ Raw Drive-Test CSV
 | XGBoost | Full Features | 0.935 |
 | Random Forest | Full Features | High |
 | LightGBM | Full Features | High |
-| **Voting Regressor (XGB + LGB + RF)** | **Full Features** | **0.960 ✅** |
+| **Voting Regressor (XGB + LGB + RF)** | **Full Features** | **0.960 ** |
 
 ### Dimensionality Reduction
 
@@ -274,17 +274,17 @@ jupyter notebook 602.p5.SriRammSekarSasirekha.ipynb
 ```
 5GQoS-Analysis/
 │
-├── 602.p5.SriRammSekarSasirekha.ipynb   # Full 5-phase project notebook
-├── requirements.txt                      # Python dependencies
-├── LICENSE                               # MIT License
-└── README.md                             # Project documentation
+├── 602.p5.SriRammSekarSasirekha.ipynb # Full 5-phase project notebook
+├── requirements.txt # Python dependencies
+├── LICENSE # MIT License
+└── README.md # Project documentation
 ```
 
 ---
 
 ## Author
 
-**Sri Ramm Sekar Sasirekha**  
+**Sri Ramm Sekar Sasirekha** 
 UID: 121949820 | Course: 602 — Principles of Data Science
 
 [![GitHub](https://img.shields.io/badge/GitHub-SriRammSS-181717?style=flat&logo=github)](https://github.com/SriRammSS)
